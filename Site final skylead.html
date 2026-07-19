@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skylead | Sites modernos que vendem mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0c10;
+    --bg-alt: #0f1218;
+    --surface: #14181f;
+    --surface-2: #1a1f28;
+    --line: #232937;
+    --blue: #2563EB;
+    --blue-bright: #4f8bff;
+    --text: #e9ecf3;
+    --text-dim: #9aa3b5;
+    --text-faint: #5c6478;
+    --radius: 14px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.logo,.btn,.tab-label{
+    font-family: 'Poppins', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  svg{ display:block; }
+
+  ::selection{ background: var(--blue); color:#fff; }
+  :focus-visible{ outline: 2px solid var(--blue-bright); outline-offset: 3px; }
+
+  .wrap{ max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* ambient moving blobs */
+  .blob{
+    position:fixed; border-radius:50%;
+    filter: blur(90px);
+    pointer-events:none; z-index:0;
+    opacity:0.55;
+  }
+  .blob-a{
+    width:620px; height:620px; top:-260px; left:-120px;
+    background: radial-gradient(circle, rgba(37,99,235,0.32), transparent 70%);
+    animation: floatA 18s ease-in-out infinite;
+  }
+  .blob-b{
+    width:520px; height:520px; top:30%; right:-200px;
+    background: radial-gradient(circle, rgba(79,139,255,0.22), transparent 70%);
+    animation: floatB 22s ease-in-out infinite;
+  }
+  .blob-c{
+    width:480px; height:480px; bottom:-220px; left:20%;
+    background: radial-gradient(circle, rgba(37,99,235,0.18), transparent 70%);
+    animation: floatC 26s ease-in-out infinite;
+  }
+  @keyframes floatA{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(60px,80px) scale(1.1); }
+  }
+  @keyframes floatB{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(-70px,50px) scale(0.9); }
+  }
+  @keyframes floatC{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(50px,-40px) scale(1.15); }
+  }
+
+  /* cursor glow */
+  #cursor-glow{
+    position:fixed; width:420px; height:420px; border-radius:50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.14), transparent 70%);
+    pointer-events:none; z-index:1;
+    transform: translate(-50%,-50%);
+    left:-500px; top:-500px;
+    transition: left .12s linear, top .12s linear;
+  }
+
+  /* dot grid */
+  .dotgrid{
+    position:fixed; inset:0; z-index:0; opacity:0.5;
+    background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(circle at 50% 0%, black, transparent 75%);
+  }
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter: blur(14px);
+    background: rgba(10,12,16,0.55);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-100%);
+    animation: dropIn .6s cubic-bezier(.22,1,.36,1) forwards .1s;
+  }
+  @keyframes dropIn{ to{ transform: translateY(0); } }
+
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 24px; max-width:1160px; margin:0 auto;
+  }
+  .logo{
+    font-weight:700; font-size:1.05rem; letter-spacing:-0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--blue-bright);
+    box-shadow: 0 0 12px var(--blue-bright);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.5); opacity:0.6; }
+  }
+  .nav-links{ display:flex; gap:32px; }
+  .nav-links a{
+    font-size:0.9rem; color: var(--text-dim);
+    transition: color .25s ease; position:relative;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-6px;
+    width:0; height:1px; background:var(--blue-bright);
+    transition: width .25s ease;
+  }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    padding:10px 20px; border-radius:999px;
+    background: var(--blue); color:#fff;
+    font-size:0.85rem; font-weight:600;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .nav-cta:hover{
+    background: var(--blue-bright); transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,99,235,0.35);
+  }
+
+  /* marquee strip */
+  .marquee{
+    position:relative; z-index:1;
+    border-bottom:1px solid var(--line);
+    background: var(--bg-alt);
+    overflow:hidden; padding:12px 0;
+    margin-top:64px;
+  }
+  .marquee-track{
+    display:flex; gap:48px; width:max-content;
+    animation: scrollX 26s linear infinite;
+  }
+  .marquee-track span{
+    font-size:0.82rem; color: var(--text-faint);
+    letter-spacing:0.04em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; font-weight:500;
+  }
+  .marquee-track span::after{ content:'•'; color: var(--blue-bright); margin-left:48px; }
+  @keyframes scrollX{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  /* HERO */
+  .hero{
+    position:relative; z-index:1;
+    padding: 120px 24px 100px;
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:56px;
+    max-width:1160px; margin:0 auto; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; color: var(--blue-bright); font-weight:600;
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:22px;
+    opacity:0; animation: fadeUp .7s ease forwards .1s;
+  }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--blue-bright); }
+
+  .hero h1{
+    font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+    font-weight:700; line-height:1.14; letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  .hero h1 .word{
+    display:inline-block; opacity:0; transform: translateY(24px) rotate(2deg);
+    animation: wordIn .6s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .hero h1 .accent{ color: var(--blue-bright); }
+  @keyframes wordIn{ to{ opacity:1; transform: translateY(0) rotate(0); } }
+
+  .hero p{
+    color: var(--text-dim); font-size:1.08rem; line-height:1.65;
+    max-width:480px; margin-bottom:34px;
+    opacity:0; animation: fadeUp .7s ease forwards .8s;
+  }
+  .hero-ctas{
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    opacity:0; animation: fadeUp .7s ease forwards .95s;
+  }
+
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(16px); } to{ opacity:1; transform: translateY(0); } }
+
+  .btn{
+    padding:15px 28px; border-radius:10px; font-weight:600; font-size:0.95rem;
+    cursor:pointer; border:none; position:relative; overflow:hidden;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background: var(--blue); color:#fff; }
+  .btn-primary::before{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform: translateX(-120%);
+  }
+  .btn-primary:hover::before{ transform: translateX(120%); transition: transform .7s ease; }
+  .btn-primary:hover{
+    background: var(--blue-bright); transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(37,99,235,0.4);
+  }
+  .btn-ghost{ background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn-ghost:hover{ border-color: var(--blue-bright); color: var(--blue-bright); transform: translateY(-3px); }
+  .btn .arrow-ic{ transition: transform .25s ease; }
+  .btn:hover .arrow-ic{ transform: translateX(4px); }
+
+  /* Hero mockup */
+  .mock{ opacity:0; animation: fadeUp .8s ease forwards .5s; }
+  .browser{
+    background: var(--surface); border:1px solid var(--line); border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+    transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  @keyframes floatCard{
+    0%,100%{ transform: perspective(1000px) rotateY(-4deg) rotateX(2deg) translateY(0); }
+    50%{ transform: perspective(1000px) rotateY(-2deg) rotateX(1deg) translateY(-10px); }
+  }
+  .browser-bar{ display:flex; align-items:center; gap:8px; padding:12px 16px; background: var(--surface-2); border-bottom:1px solid var(--line); }
+  .browser-bar span{ width:9px; height:9px; border-radius:50%; background: #3a4152; }
+  .browser-url{ margin-left:10px; font-size:0.72rem; color:var(--text-faint); background: var(--bg); padding:5px 12px; border-radius:6px; flex:1; }
+  .browser-body{ padding:26px; min-height:280px; display:flex; flex-direction:column; gap:12px; }
+  .type-line{ height:11px; border-radius:4px; background: var(--surface-2); width:0; animation: typeIn 1.4s steps(20) forwards; }
+  .type-line.build{ background: linear-gradient(90deg, rgba(37,99,235,0.6), rgba(79,139,255,0.35)); }
+  .type-line.l1{ animation-delay:.6s; --w:78%; }
+  .type-line.l2{ animation-delay:1.6s; --w:55%; }
+  .type-line.l3{ height:64px; border-radius:8px; animation: growBlock 1s ease forwards 2.4s; --w:88%; }
+  .type-line.l4{ animation-delay:3.4s; --w:40%; }
+  .type-line.l5{ animation-delay:4s; --w:62%; }
+  @keyframes typeIn{ to{ width: var(--w); } }
+  @keyframes growBlock{ from{ width:0; opacity:0; } to{ width: var(--w); opacity:1; } }
+  .cursor-blink{ display:inline-block; width:2px; height:11px; background:var(--blue-bright); animation: blink 1s step-end infinite; margin-left:2px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* SECTIONS */
+  section{ position:relative; z-index:1; padding: 110px 24px; }
+  .section-head{ max-width:560px; margin-bottom:56px; }
+  .section-head .tab-label{ font-size:0.78rem; color:var(--blue-bright); font-weight:600; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:14px; display:block; }
+  .section-head h2{ font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight:700; letter-spacing:-0.02em; line-height:1.2; margin-bottom:14px; }
+  .section-head p{ color:var(--text-dim); font-size:1.02rem; line-height:1.6; }
+
+  .reveal{ opacity:0; transform: translateY(30px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .stagger.in{ transition-delay: var(--d, 0s); }
+
+  /* SOBRE */
+  .about{ background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .about-grid{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns: 0.4fr 0.6fr; gap:64px; align-items:center; }
+  .about-mark{ font-size:5.5rem; font-weight:800; color:transparent; -webkit-text-stroke: 1.5px var(--line); line-height:1; }
+  .about-text p{ color:var(--text-dim); font-size:1.12rem; line-height:1.75; }
+  .about-text p strong{ color:var(--text); font-weight:600; }
+
+  /* SERVIÇOS */
+  .services-grid{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+  .service-card{
+    background: var(--surface); border:1px solid var(--line); border-radius: var(--radius);
+    padding:30px 26px; transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease, background .3s ease;
+  }
+  .service-card:hover{ transform: translateY(-8px); border-color: rgba(37,99,235,0.5); background: var(--surface-2); }
+  .service-icon{
+    width:44px; height:44px; border-radius:10px; background: rgba(37,99,235,0.14);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px; color: var(--blue-bright);
+    transition: transform .35s ease;
+  }
+  .service-card:hover .service-icon{ transform: rotate(-8deg) scale(1.08); }
+  .service-card h3{ font-size:1.05rem; font-weight:600; margin-bottom:8px; }
+  .service-card p{ color:var(--text-dim); font-size:0.9rem; line-height:1.55; }
+
+  /* PORTFÓLIO */
+  .portfolio{ background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .portfolio-grid{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns: repeat(3, 1fr); gap:22px; }
+  .project-card{
+    border-radius: var(--radius); overflow:hidden; border:1px solid var(--line); background: var(--surface);
+    transition: transform .4s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .project-card:hover{ transform: translateY(-8px); border-color: rgba(37,99,235,0.45); }
+  .project-thumb{
+    height:170px; position:relative; overflow:hidden;
+    background: linear-gradient(135deg, rgba(37,99,235,0.35), rgba(20,24,31,0.2));
+  }
+  .project-thumb::before{
+    content:''; position:absolute; inset:-20%;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 14px);
+    transition: transform .6s ease;
+  }
+  .project-card:hover .project-thumb::before{ transform: translate(10px,-10px); }
+  .project-thumb::after{ content:''; position:absolute; inset:0; background: linear-gradient(180deg, transparent 40%, rgba(10,12,16,0.85)); }
+  .project-thumb .tag{
+    position:absolute; top:14px; left:14px; font-size:0.68rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+    background: rgba(10,12,16,0.7); border:1px solid var(--line); padding:5px 10px; border-radius:999px; z-index:2; color: var(--text-dim);
+  }
+  .project-body{ padding:22px 22px 24px; }
+  .project-body h3{ font-size:1.02rem; font-weight:600; margin-bottom:6px; }
+  .project-body p{ color:var(--text-dim); font-size:0.88rem; margin-bottom:18px; }
+  .project-link{ font-size:0.85rem; font-weight:600; color:var(--blue-bright); display:inline-flex; align-items:center; gap:6px; }
+  .project-link svg{ transition: transform .25s ease; }
+  .project-card:hover .project-link svg{ transform: translateX(4px); }
+
+  /* POR QUE ME ESCOLHER */
+  .why-grid{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns: repeat(5, 1fr); gap:16px; }
+  .why-item{
+    padding:24px 16px; text-align:center; border:1px solid var(--line); border-radius:12px; background: var(--surface);
+    transition: border-color .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .why-item:hover{ border-color: rgba(37,99,235,0.5); transform: translateY(-6px); }
+  .why-item .check{
+    width:32px; height:32px; border-radius:50%; background: rgba(37,99,235,0.15); color:var(--blue-bright);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px;
+  }
+  .why-item span{ font-size:0.88rem; color:var(--text-dim); }
+
+  /* CONTATO */
+  .contact{ background: var(--bg-alt); border-top:1px solid var(--line); }
+  .contact-grid{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns: 1fr 1fr; gap:60px; }
+  .contact-channels{ display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+  .channel{
+    display:flex; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--line); border-radius:12px;
+    background: var(--surface); transition: border-color .25s ease, transform .25s ease;
+  }
+  .channel:hover{ border-color: rgba(37,99,235,0.5); transform: translateX(6px); }
+  .channel .ic{
+    width:38px; height:38px; border-radius:10px; background: rgba(37,99,235,0.14); color:var(--blue-bright);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .channel .label{ font-size:0.72rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.04em; }
+  .channel .value{ font-size:0.94rem; font-weight:500; }
+
+  form{ display:flex; flex-direction:column; gap:14px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{ font-size:0.82rem; color:var(--text-dim); }
+  .field input, .field textarea{
+    background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:13px 16px;
+    color:var(--text); font-family:'Inter',sans-serif; font-size:0.92rem;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .field textarea{ resize:vertical; min-height:96px; }
+  .field input:focus, .field textarea:focus{ border-color: var(--blue-bright); background: var(--surface-2); outline:none; }
+  .btn-whats{
+    background: linear-gradient(135deg, #25D366, #1fb655); color:#04170c; font-weight:700;
+    padding:16px 24px; border-radius:10px; text-align:center;
+    display:flex; align-items:center; justify-content:center; gap:10px; margin-top:6px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-whats:hover{ transform: translateY(-3px); box-shadow: 0 12px 30px rgba(37,211,102,0.3); }
+
+  footer{ padding:32px 24px; text-align:center; border-top:1px solid var(--line); color: var(--text-faint); font-size:0.82rem; position:relative; z-index:1; }
+
+  @media (max-width: 900px){
+    .hero{ grid-template-columns:1fr; padding-top:96px; }
+    .about-grid{ grid-template-columns:1fr; gap:32px; }
+    .about-mark{ font-size:3.4rem; }
+    .services-grid{ grid-template-columns: repeat(2,1fr); }
+    .portfolio-grid{ grid-template-columns: repeat(2,1fr); }
+    .why-grid{ grid-template-columns: repeat(2,1fr); }
+    .contact-grid{ grid-template-columns:1fr; gap:40px; }
+    .nav-links{ display:none; }
+  }
+  @media (max-width: 560px){
+    .services-grid{ grid-template-columns:1fr; }
+    .portfolio-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    section{ padding:80px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  .projeto-modal{
+    position:fixed; inset:0; z-index:1000;
+    background: var(--bg);
+    display:none; flex-direction:column;
+  }
+  .projeto-modal.open{ display:flex; }
+  .projeto-modal-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; background: var(--surface); border-bottom:1px solid var(--line);
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:0.95rem;
+  }
+  .projeto-modal-close{
+    background: var(--surface-2); border:1px solid var(--line); color:var(--text);
+    width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:1rem;
+  }
+  .projeto-modal-close:hover{ border-color: var(--blue-bright); color:var(--blue-bright); }
+  .projeto-modal iframe{ flex:1; width:100%; border:none; background:#fff; }
+</style>
+</head>
+<body>
+
+<div class="dotgrid"></div>
+<div class="blob blob-a"></div>
+<div class="blob blob-b"></div>
+<div class="blob blob-c"></div>
+<div id="cursor-glow"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span> Skylead</div>
+    <div class="nav-links">
+      <a href="javascript:void(0)" onclick="irPara('sobre')">Sobre</a>
+      <a href="javascript:void(0)" onclick="irPara('servicos')">Serviços</a>
+      <a href="javascript:void(0)" onclick="irPara('portfolio')">Portfólio</a>
+      <a href="javascript:void(0)" onclick="irPara('contato')">Contato</a>
+    </div>
+    <a href="javascript:void(0)" onclick="irPara('contato')" class="nav-cta">Solicitar orçamento</a>
+  </nav>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track" id="marquee-track">
+    <span>Landing Pages</span><span>Sites para Lojas</span><span>Sites Institucionais</span><span>Design Responsivo</span><span>Animações Modernas</span><span>Otimização de Velocidade</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="eyebrow">Desenvolvimento web sob medida</span>
+    <h1>
+      <span class="word" style="animation-delay:.15s">Sites</span>
+      <span class="word" style="animation-delay:.22s">modernos</span>
+      <span class="word" style="animation-delay:.29s">que</span>
+      <span class="word" style="animation-delay:.36s">ajudam</span>
+      <span class="word" style="animation-delay:.43s">sua</span>
+      <span class="word" style="animation-delay:.5s">empresa</span>
+      <span class="word" style="animation-delay:.57s">a</span>
+      <span class="word accent" style="animation-delay:.64s">vender</span>
+      <span class="word accent" style="animation-delay:.71s">mais.</span>
+    </h1>
+    <p>Desenvolvo landing pages rápidas, responsivas e profissionais para lojas, comércios e pequenos negócios.</p>
+    <div class="hero-ctas">
+      <a href="javascript:void(0)" onclick="irPara('contato')" class="btn btn-primary">Solicitar orçamento
+        <svg class="arrow-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="javascript:void(0)" onclick="irPara('portfolio')" class="btn btn-ghost">Ver portfólio</a>
+    </div>
+  </div>
+
+  <div class="mock">
+    <div class="browser">
+      <div class="browser-bar">
+        <span></span><span></span><span></span>
+        <div class="browser-url">skylead.com.br</div>
+      </div>
+      <div class="browser-body">
+        <div class="type-line l1"></div>
+        <div class="type-line l2"></div>
+        <div class="type-line l3 build"></div>
+        <div class="type-line l4"></div>
+        <div class="type-line l5"><span class="cursor-blink"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="about-grid">
+    <div class="about-mark reveal">01</div>
+    <div class="about-text reveal">
+      <span class="tab-label" style="color:var(--blue-bright);font-weight:600;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;display:block;margin-bottom:14px;">Sobre mim</span>
+      <p>Sou desenvolvedor front-end e crio sites personalizados usando <strong>HTML, CSS e JavaScript</strong>. Meu objetivo é ajudar empresas a terem uma presença profissional na internet e conquistar mais clientes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-head reveal">
+    <span class="tab-label">Serviços</span>
+    <h2>O que eu entrego</h2>
+    <p>Do design ao código, tudo pensado para converter visitantes em clientes.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal stagger" style="--d:0s">
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg></div>
+      <h3>Landing Pages</h3>
+      <p>Páginas focadas em conversão, feitas para campanhas e captação de leads.</p>
+    </div>
+    <div class="service-card reveal stagger" style="--d:.08s">
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9l2-5h14l2 5M9 21v-6h6v6"/></svg></div>
+      <h3>Sites para lojas</h3>
+      <p>Vitrines online que apresentam produtos e facilitam o contato com o cliente.</p>
+    </div>
+    <div class="service-card reveal stagger" style="--d:.16s">
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+      <h3>Sites institucionais</h3>
+      <p>Presença digital sólida para empresas que querem transmitir credibilidade.</p>
+    </div>
+    <div class="service-card reveal stagger" style="--d:0s">
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+      <h3>Design responsivo</h3>
+      <p>Experiência perfeita em celular, tablet e computador, sem exceções.</p>
+    </div>
+    <div class="service-card reveal stagger" style="--d:.08s">
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m14.5-6.5-2 2M8.5 15.5l-2 2m11-2 2 2M6.5 6.5l-2-2"/><circle cx="12" cy="12" r="4"/></svg></div>
+      <h3>Animações modernas</h3>
+      <p>Microinterações e transições suaves que dão vida à navegação.</p>
+    </div>
+    <div class="service-card reveal stagger" style="--d:.16s">
+      <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg></div>
+      <h3>Otimização de velocidade</h3>
+      <p>Código limpo e leve para carregamento rápido e melhor posição no Google.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="section-head reveal">
+    <span class="tab-label">Portfólio</span>
+    <h2>Projetos recentes</h2>
+    <p>Uma amostra do tipo de site que posso criar para o seu negócio.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="project-card reveal stagger" style="--d:0s">
+      <div class="project-thumb"><span class="tag">Loja</span></div>
+      <div class="project-body">
+        <h3>Café Aroma</h3>
+        <p>Landing page para cafeteria com cardápio e pedidos via WhatsApp.</p>
+        <a href="javascript:void(0)" onclick="abrirProjeto('cafe');return false;" class="project-link">Ver Projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="project-card reveal stagger" style="--d:.1s">
+      <div class="project-thumb"><span class="tag">Institucional</span></div>
+      <div class="project-body">
+        <h3>Estúdio Nunes Arquitetura</h3>
+        <p>Site institucional com portfólio de projetos e formulário de contato.</p>
+        <a href="javascript:void(0)" onclick="abrirProjeto('estudio');return false;" class="project-link">Ver Projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="project-card reveal stagger" style="--d:.2s">
+      <div class="project-thumb"><span class="tag">E-commerce</span></div>
+      <div class="project-body">
+        <h3>Bela Pele Cosméticos</h3>
+        <p>Vitrine de produtos com catálogo responsivo e botão de compra rápida.</p>
+        <a href="javascript:void(0)" onclick="abrirProjeto('bela');return false;" class="project-link">Ver Projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE ME ESCOLHER -->
+<section id="diferenciais">
+  <div class="section-head reveal">
+    <span class="tab-label">Diferenciais</span>
+    <h2>Por que me escolher?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal stagger" style="--d:0s"><div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><span>Design moderno</span></div>
+    <div class="why-item reveal stagger" style="--d:.06s"><div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><span>Carregamento rápido</span></div>
+    <div class="why-item reveal stagger" style="--d:.12s"><div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><span>Atendimento personalizado</span></div>
+    <div class="why-item reveal stagger" style="--d:.18s"><div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><span>Código limpo</span></div>
+    <div class="why-item reveal stagger" style="--d:.24s"><div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><span>Suporte após a entrega</span></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="contact-grid">
+    <div class="reveal">
+      <span class="tab-label">Contato</span>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:14px;">Peça seu orçamento agora</h2>
+      <p style="color:var(--text-dim);font-size:1.02rem;line-height:1.6;">Me conte um pouco sobre seu negócio e retorno com uma proposta.</p>
+
+      <div class="contact-channels">
+        <a href="https://wa.me/5521978738161" class="channel" target="_blank" rel="noopener">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div><div class="label">WhatsApp</div><div class="value">(21) 97873-861</div></div>
+        </a>
+        <a href="mailto:6skylead7@gmail.com" class="channel">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
+          <div><div class="label">E-mail</div><div class="value">6skylead7@gmail.com</div></div>
+        </a>
+        <a href="https://instagram.com/_skylead_" class="channel" target="_blank" rel="noopener">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <div><div class="label">Instagram</div><div class="value">@_skylead_</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form id="contact-form">
+        <div class="field">
+          <label for="name">Nome</label>
+          <input type="text" id="name" placeholder="Seu nome completo" required>
+        </div>
+        <div class="field">
+          <label for="business">Empresa / Negócio</label>
+          <input type="text" id="business" placeholder="Nome da sua empresa">
+        </div>
+        <div class="field">
+          <label for="message">Conte sobre o seu projeto</label>
+          <textarea id="message" placeholder="O que você precisa? Tipo de site, prazo, referências..." required></textarea>
+        </div>
+        <a href="https://wa.me/5521978738161" target="_blank" rel="noopener" class="btn-whats">
+          Peça seu orçamento agora
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Skylead. Todos os direitos reservados.</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // duplicate marquee content for seamless loop
+  const track = document.getElementById('marquee-track');
+  if(track){ track.innerHTML += track.innerHTML; }
+
+  // cursor glow (desktop only)
+  const glow = document.getElementById('cursor-glow');
+  if(window.matchMedia('(pointer:fine)').matches && glow){
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
+
+
+  const PROJETOS = {
+    cafe: { titulo: "Café Aroma", b64: "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InB0LUJSIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiPgo8dGl0bGU+Q2Fmw6kgQXJvbWE8L3RpdGxlPgoKPHN0eWxlPgoqe21hcmdpbjowO3BhZGRpbmc6MDtib3gtc2l6aW5nOmJvcmRlci1ib3g7Zm9udC1mYW1pbHk6QXJpYWwsc2Fucy1zZXJpZjtzY3JvbGwtYmVoYXZpb3I6c21vb3RoO30KYm9keXtiYWNrZ3JvdW5kOiNmNWYxZWI7Y29sb3I6IzMzMzt9CmhlYWRlcntwb3NpdGlvbjpmaXhlZDt0b3A6MDt3aWR0aDoxMDAlO2Rpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjthbGlnbi1pdGVtczpjZW50ZXI7cGFkZGluZzoyMHB4IDEwJTtiYWNrZ3JvdW5kOnJnYmEoNzUsNDYsNDMsLjkpO2JhY2tkcm9wLWZpbHRlcjpibHVyKDEwcHgpO3otaW5kZXg6MTAwMDt9CmhlYWRlciBoMXtjb2xvcjojZmZmO2ZvbnQtc2l6ZToyMnB4O31uYXYgYXtjb2xvcjojZmZmO3RleHQtZGVjb3JhdGlvbjpub25lO21hcmdpbi1sZWZ0OjIwcHg7dHJhbnNpdGlvbjouM3M7fW5hdiBhOmhvdmVye2NvbG9yOiNkNGEzNzM7fQouaGVyb3toZWlnaHQ6MTAwdmg7ZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO2FsaWduLWl0ZW1zOmNlbnRlcjt0ZXh0LWFsaWduOmNlbnRlcjtjb2xvcjojZmZmO3BhZGRpbmc6MjBweDtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudChyZ2JhKDAsMCwwLC41NSkscmdiYSgwLDAsMCwuNTUpKSx1cmwoImh0dHBzOi8vaW1hZ2VzLnVuc3BsYXNoLmNvbS9waG90by0xNDk1NDc0NDcyMjg3LTRkNzFiY2RkMjA4NSIpO2JhY2tncm91bmQtc2l6ZTpjb3ZlcjtiYWNrZ3JvdW5kLXBvc2l0aW9uOmNlbnRlcjt9Ci5oZXJvIGgye2ZvbnQtc2l6ZTo1NXB4O21hcmdpbi1ib3R0b206MjBweH0uaGVybyBwe2ZvbnQtc2l6ZToyMHB4O21heC13aWR0aDo2MDBweH0uYnRue21hcmdpbi10b3A6MzBweDtwYWRkaW5nOjE1cHggNDBweDtiYWNrZ3JvdW5kOiM4YjVlM2M7Y29sb3I6I2ZmZjt0ZXh0LWRlY29yYXRpb246bm9uZTtib3JkZXItcmFkaXVzOjhweDtkaXNwbGF5OmlubGluZS1ibG9jaztib3JkZXI6bm9uZTtjdXJzb3I6cG9pbnRlcjtmb250LXNpemU6MTZweDt9CnNlY3Rpb257cGFkZGluZzo4MHB4IDEwJX1zZWN0aW9uIGgye3RleHQtYWxpZ246Y2VudGVyO21hcmdpbi1ib3R0b206NDBweDtmb250LXNpemU6MzVweH0uY2FyZHN7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoYXV0by1maXQsbWlubWF4KDI1MHB4LDFmcikpO2dhcDoyNXB4fS5jYXJke2JhY2tncm91bmQ6I2ZmZjtwYWRkaW5nOjI1cHg7Ym9yZGVyLXJhZGl1czoxMnB4O2JveC1zaGFkb3c6MCAxMHB4IDIwcHggcmdiYSgwLDAsMCwuMSk7dGV4dC1hbGlnbjpjZW50ZXJ9LmNhcmQgaW1ne3dpZHRoOjEwMCU7aGVpZ2h0OjIwMHB4O29iamVjdC1maXQ6Y292ZXI7Ym9yZGVyLXJhZGl1czoxMHB4fS5wcmVjb3tmb250LXNpemU6MjJweDtjb2xvcjojOGI1ZTNjO21hcmdpbjoxNXB4IDA7Zm9udC13ZWlnaHQ6Ym9sZH1idXR0b257cGFkZGluZzoxMnB4IDI1cHg7Ym9yZGVyOm5vbmU7YmFja2dyb3VuZDojNGIyZTJiO2NvbG9yOiNmZmY7Ym9yZGVyLXJhZGl1czo4cHg7Y3Vyc29yOnBvaW50ZXJ9Ci5zb2JyZXtiYWNrZ3JvdW5kOiNmZmY7fQouc29icmUtY29udGVudHttYXgtd2lkdGg6NzAwcHg7bWFyZ2luOjAgYXV0bzt0ZXh0LWFsaWduOmNlbnRlcjtmb250LXNpemU6MThweDtsaW5lLWhlaWdodDoxLjc7Y29sb3I6IzU1NTt9Ci53aGF0c2FwcHtkaXNwbGF5OmlubGluZS1ibG9jazttYXJnaW4tdG9wOjIwcHg7cGFkZGluZzoxNXB4IDM1cHg7YmFja2dyb3VuZDojMjVEMzY2O2NvbG9yOiNmZmY7dGV4dC1kZWNvcmF0aW9uOm5vbmU7Ym9yZGVyLXJhZGl1czo4cHg7Zm9udC13ZWlnaHQ6Ym9sZDt9Ci5jb250YXRve3RleHQtYWxpZ246Y2VudGVyO2JhY2tncm91bmQ6I2Y1ZjFlYjt9CmZvb3RlcntiYWNrZ3JvdW5kOiM0YjJlMmI7Y29sb3I6I2ZmZjt0ZXh0LWFsaWduOmNlbnRlcjtwYWRkaW5nOjIwcHh9Ci5yZXZlYWx7b3BhY2l0eTowO3RyYW5zZm9ybTp0cmFuc2xhdGVZKDUwcHgpO3RyYW5zaXRpb246MXN9LnJldmVhbC5hY3RpdmV7b3BhY2l0eToxO3RyYW5zZm9ybTp0cmFuc2xhdGVZKDApfQo8L3N0eWxlPjwvaGVhZD4KPGJvZHk+Cgo8aGVhZGVyPgo8aDE+4piVIENhZsOpIEFyb21hPC9oMT4KPG5hdj4KPGEgaHJlZj0iI2NhcmRhcGlvIj5DYXJkw6FwaW88L2E+CjxhIGhyZWY9IiNzb2JyZSI+U29icmU8L2E+CjxhIGhyZWY9IiNjb250YXRvIj5Db250YXRvPC9hPgo8L25hdj4KPC9oZWFkZXI+Cgo8c2VjdGlvbiBjbGFzcz0iaGVybyI+CjxoMj5DYWbDqSBBcm9tYTwvaDI+CjxwPk8gbWVsaG9yIGNhZsOpIGRhIGNpZGFkZSwgdG9ycmFkbyBhcnRlc2FuYWxtZW50ZSB0b2RvcyBvcyBkaWFzIHBhcmEgdm9jw6ouPC9wPgo8YnV0dG9uIGNsYXNzPSJidG4iIG9uY2xpY2s9ImRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjYXJkYXBpbycpLnNjcm9sbEludG9WaWV3KCkiPlZlciBDYXJkw6FwaW88L2J1dHRvbj4KPC9zZWN0aW9uPgoKPHNlY3Rpb24gaWQ9ImNhcmRhcGlvIj4KPGgyIGNsYXNzPSJyZXZlYWwiPk5vc3NvIENhcmTDoXBpbzwvaDI+CjxkaXYgY2xhc3M9ImNhcmRzIj4KICA8ZGl2IGNsYXNzPSJjYXJkIHJldmVhbCI+CiAgICA8aW1nIHNyYz0iaHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE1MDkwNDIyMzk4NjAtZjU1MGNlNzEwYjkzP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9NjAwJnE9ODAiIGFsdD0iQ2Fmw6kgRXNwcmVzc28iPgogICAgPGgzPkVzcHJlc3NvPC9oMz4KICAgIDxkaXYgY2xhc3M9InByZWNvIj5SJCA4LDkwPC9kaXY+CiAgICA8YnV0dG9uIG9uY2xpY2s9InBlZGlyKCdFc3ByZXNzbycpIj5QZWRpciBhZ29yYTwvYnV0dG9uPgogIDwvZGl2PgogIDxkaXYgY2xhc3M9ImNhcmQgcmV2ZWFsIj4KICAgIDxpbWcgc3JjPSJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTQ5NzkzNTU4NjM1MS1iNjdhNDllMDEyYmY/YXV0bz1mb3JtYXQmZml0PWNyb3Amdz02MDAmcT04MCIgYWx0PSJDYXBwdWNjaW5vIj4KICAgIDxoMz5DYXBwdWNjaW5vPC9oMz4KICAgIDxkaXYgY2xhc3M9InByZWNvIj5SJCAxMiw5MDwvZGl2PgogICAgPGJ1dHRvbiBvbmNsaWNrPSJwZWRpcignQ2FwcHVjY2lubycpIj5QZWRpciBhZ29yYTwvYnV0dG9uPgogIDwvZGl2PgogIDxkaXYgY2xhc3M9ImNhcmQgcmV2ZWFsIj4KICAgIDxpbWcgc3JjPSJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTQ2MTAyMzA1ODk0My0wN2ZjYmUxNmQ3MzU/YXV0bz1mb3JtYXQmZml0PWNyb3Amdz02MDAmcT04MCIgYWx0PSJQw6NvIGRlIHF1ZWlqbyI+CiAgICA8aDM+UMOjbyBkZSBRdWVpam88L2gzPgogICAgPGRpdiBjbGFzcz0icHJlY28iPlIkIDYsNTA8L2Rpdj4KICAgIDxidXR0b24gb25jbGljaz0icGVkaXIoJ1DDo28gZGUgUXVlaWpvJykiPlBlZGlyIGFnb3JhPC9idXR0b24+CiAgPC9kaXY+CiAgPGRpdiBjbGFzcz0iY2FyZCByZXZlYWwiPgogICAgPGltZyBzcmM9Imh0dHBzOi8vaW1hZ2VzLnVuc3BsYXNoLmNvbS9waG90by0xNTY4MDUxMjQzODU4LTUzM2E2MDc4MDlhNT9hdXRvPWZvcm1hdCZmaXQ9Y3JvcCZ3PTYwMCZxPTgwIiBhbHQ9IkJvbG8gZGUgZnViw6EiPgogICAgPGgzPkJvbG8gZGUgRnViw6E8L2gzPgogICAgPGRpdiBjbGFzcz0icHJlY28iPlIkIDksOTA8L2Rpdj4KICAgIDxidXR0b24gb25jbGljaz0icGVkaXIoJ0JvbG8gZGUgRnViw6EnKSI+UGVkaXIgYWdvcmE8L2J1dHRvbj4KICA8L2Rpdj4KPC9kaXY+Cjwvc2VjdGlvbj4KCjxzZWN0aW9uIGlkPSJzb2JyZSIgY2xhc3M9InNvYnJlIj4KPGgyIGNsYXNzPSJyZXZlYWwiPlNvYnJlIG8gQ2Fmw6kgQXJvbWE8L2gyPgo8ZGl2IGNsYXNzPSJzb2JyZS1jb250ZW50IHJldmVhbCI+CjxwPkRlc2RlIG8gcHJpbWVpcm8gZ3LDo28sIG8gQ2Fmw6kgQXJvbWEgbmFzY2V1IGRhIHBhaXjDo28gcG9yIHVtIGJvbSBjYWbDqS4gVG9ycmFtb3Mgbm9zc29zIGdyw6NvcyBhcnRlc2FuYWxtZW50ZSBlIHNlcnZpbW9zIGNhZGEgeMOtY2FyYSBjb20gY2FyaW5obywgbnVtIGFtYmllbnRlIGFjb2xoZWRvciBwZXJmZWl0byBwYXJhIG8gc2V1IGRpYSBhIGRpYS48L3A+CjwvZGl2Pgo8L3NlY3Rpb24+Cgo8c2VjdGlvbiBpZD0iY29udGF0byIgY2xhc3M9ImNvbnRhdG8iPgo8aDIgY2xhc3M9InJldmVhbCI+RmHDp2Egc2V1IFBlZGlkbzwvaDI+CjxwIGNsYXNzPSJyZXZlYWwiPlBlw6dhIGRpcmV0byBwZWxvIFdoYXRzQXBwIGUgcmVjZWJhIHJhcGlkaW5oby48L3A+CjxhIGNsYXNzPSJ3aGF0c2FwcCByZXZlYWwiIGhyZWY9Imh0dHBzOi8vd2EubWUvNTUyMTk3ODczODE2MT90ZXh0PU9sJUMzJUExISUyMEdvc3RhcmlhJTIwZGUlMjBmYXplciUyMHVtJTIwcGVkaWRvLiIgdGFyZ2V0PSJfYmxhbmsiPvCfkqwgUGVkaXIgcGVsbyBXaGF0c0FwcDwvYT4KPC9zZWN0aW9uPgoKPGZvb3Rlcj4KPHA+wqkgMjAyNiBDYWbDqSBBcm9tYS4gVG9kb3Mgb3MgZGlyZWl0b3MgcmVzZXJ2YWRvcy48L3A+CjwvZm9vdGVyPgoKPHNjcmlwdD4KZnVuY3Rpb24gcGVkaXIocHJvZHV0byl7Y29uc3QgbnVtZXJvPSI1NTIxOTc4NzM4MTYxIjtjb25zdCBtZW5zYWdlbT1gT2zDoSEgR29zdGFyaWEgZGUgcGVkaXIgdW0gJHtwcm9kdXRvfS5gO3dpbmRvdy5vcGVuKGBodHRwczovL3dhLm1lLyR7bnVtZXJvfT90ZXh0PSR7ZW5jb2RlVVJJQ29tcG9uZW50KG1lbnNhZ2VtKX1gLCJfYmxhbmsiKTt9Cgpjb25zdCByZXZlYWxzID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLnJldmVhbCcpOwpjb25zdCBpbyA9IG5ldyBJbnRlcnNlY3Rpb25PYnNlcnZlcigoZW50cmllcykgPT4gewogIGVudHJpZXMuZm9yRWFjaChlID0+IHsgaWYoZS5pc0ludGVyc2VjdGluZyl7IGUudGFyZ2V0LmNsYXNzTGlzdC5hZGQoJ2FjdGl2ZScpOyBpby51bm9ic2VydmUoZS50YXJnZXQpOyB9IH0pOwp9LCB7IHRocmVzaG9sZDogMC4xNSB9KTsKcmV2ZWFscy5mb3JFYWNoKGVsID0+IGlvLm9ic2VydmUoZWwpKTsKPC9zY3JpcHQ+CjwvYm9keT48L2h0bWw+Cg==" },
+    estudio: { titulo: "Estúdio Nunes Arquitetura", b64: "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InB0LUJSIj48aGVhZD48bWV0YSBjaGFyc2V0PSJVVEYtOCI+PG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPgo8dGl0bGU+RXN0w7pkaW8gTnVuZXMgQXJxdWl0ZXR1cmE8L3RpdGxlPgo8c3R5bGU+Cip7bWFyZ2luOjA7cGFkZGluZzowO2JveC1zaXppbmc6Ym9yZGVyLWJveDtmb250LWZhbWlseTpBcmlhbCxzYW5zLXNlcmlmO3Njcm9sbC1iZWhhdmlvcjpzbW9vdGh9CmJvZHl7Y29sb3I6IzIyMjtiYWNrZ3JvdW5kOiNmN2Y3Zjd9aGVhZGVye3Bvc2l0aW9uOmZpeGVkO3RvcDowO3dpZHRoOjEwMCU7ZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO3BhZGRpbmc6MjBweCA4JTtiYWNrZ3JvdW5kOiMxMTE7Y29sb3I6I2ZmZn1uYXYgYXtjb2xvcjojZmZmO3RleHQtZGVjb3JhdGlvbjpub25lO21hcmdpbi1sZWZ0OjIwcHh9Lmhlcm97aGVpZ2h0OjEwMHZoO2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KHJnYmEoMCwwLDAsLjUpLHJnYmEoMCwwLDAsLjUpKSx1cmwoJ2h0dHBzOi8vaW1hZ2VzLnVuc3BsYXNoLmNvbS9waG90by0xNTExODE4OTY2ODkyLWQ3ZDY3MWU2NzJhMj9hdXRvPWZvcm1hdCZmaXQ9Y3JvcCZ3PTE2MDAmcT04MCcpIGNlbnRlci9jb3ZlcjtkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO2p1c3RpZnktY29udGVudDpjZW50ZXI7YWxpZ24taXRlbXM6Y2VudGVyO2NvbG9yOiNmZmY7dGV4dC1hbGlnbjpjZW50ZXJ9LmJ0bntiYWNrZ3JvdW5kOiNjOWE0NmE7Y29sb3I6I2ZmZjtwYWRkaW5nOjE0cHggMzBweDt0ZXh0LWRlY29yYXRpb246bm9uZTtib3JkZXItcmFkaXVzOjZweDttYXJnaW4tdG9wOjIwcHh9c2VjdGlvbntwYWRkaW5nOjgwcHggOCV9aDJ7dGV4dC1hbGlnbjpjZW50ZXI7bWFyZ2luLWJvdHRvbTozMHB4fS5ncmlke2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KGF1dG8tZml0LG1pbm1heCgyNTBweCwxZnIpKTtnYXA6MjBweH0uY2FyZHtiYWNrZ3JvdW5kOiNmZmY7cGFkZGluZzoxNXB4O2JvcmRlci1yYWRpdXM6OHB4O2JveC1zaGFkb3c6MCA1cHggMTVweCByZ2JhKDAsMCwwLC4xKX1pbWd7d2lkdGg6MTAwJTtib3JkZXItcmFkaXVzOjZweH1pbnB1dCx0ZXh0YXJlYXt3aWR0aDoxMDAlO3BhZGRpbmc6MTJweDttYXJnaW46MTBweCAwfWJ1dHRvbntwYWRkaW5nOjEycHggMjVweDtiYWNrZ3JvdW5kOiMxMTE7Y29sb3I6I2ZmZjtib3JkZXI6bm9uZX1mb290ZXJ7YmFja2dyb3VuZDojMTExO2NvbG9yOiNmZmY7dGV4dC1hbGlnbjpjZW50ZXI7cGFkZGluZzoyMHB4fQo8L3N0eWxlPjwvaGVhZD48Ym9keT4KPGhlYWRlcj48aDE+RXN0w7pkaW8gTnVuZXMgQXJxdWl0ZXR1cmE8L2gxPjxuYXY+PGEgaHJlZj0iI3NvYnJlIj5Tb2JyZTwvYT48YSBocmVmPSIjcG9ydGZvbGlvIj5Qb3J0ZsOzbGlvPC9hPjxhIGhyZWY9IiNzZXJ2aWNvcyI+U2VydmnDp29zPC9hPjxhIGhyZWY9IiNjb250YXRvIj5Db250YXRvPC9hPjwvbmF2PjwvaGVhZGVyPgo8c2VjdGlvbiBjbGFzcz0iaGVybyI+PGgyPlByb2pldG9zIHF1ZSB1bmVtIGVzdMOpdGljYSBlIGZ1bmNpb25hbGlkYWRlLjwvaDI+PHA+QXJxdWl0ZXR1cmEgcmVzaWRlbmNpYWwsIGNvbWVyY2lhbCBlIGludGVyaW9yZXMuPC9wPjxhIGNsYXNzPSJidG4iIGhyZWY9IiNjb250YXRvIj5Tb2xpY2l0YXIgT3LDp2FtZW50bzwvYT48L3NlY3Rpb24+CjxzZWN0aW9uIGlkPSJzb2JyZSI+PGgyPlNvYnJlPC9oMj48cD5PIEVzdMO6ZGlvIE51bmVzIEFycXVpdGV0dXJhIGRlc2Vudm9sdmUgcHJvamV0b3MgZXhjbHVzaXZvcywgbW9kZXJub3MgZSBwZXJzb25hbGl6YWRvcyBwYXJhIHRyYW5zZm9ybWFyIGVzcGHDp29zIGVtIGV4cGVyacOqbmNpYXMuPC9wPjwvc2VjdGlvbj4KPHNlY3Rpb24gaWQ9InBvcnRmb2xpbyI+PGgyPlBvcnRmw7NsaW88L2gyPjxkaXYgY2xhc3M9ImdyaWQiPgo8ZGl2IGNsYXNzPSJjYXJkIj48aW1nIHNyYz0iaHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE2MDA1ODUxNTQzNDAtYmU2MTYxYTU2YTBjP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9ODAwJnE9ODAiPjxoMz5DYXNhIE1vZGVybmE8L2gzPjwvZGl2Pgo8ZGl2IGNsYXNzPSJjYXJkIj48aW1nIHNyYz0iaHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE2MDA2MDc2ODc5MzktY2U4YTZjMjUxMThjP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9ODAwJnE9ODAiPjxoMz5SZXNpZMOqbmNpYSBQcmVtaXVtPC9oMz48L2Rpdj4KPGRpdiBjbGFzcz0iY2FyZCI+PGltZyBzcmM9Imh0dHBzOi8vaW1hZ2VzLnVuc3BsYXNoLmNvbS9waG90by0xNTEyOTE3Nzc0MDgwLTk5OTFmMWM0Yzc1MD9hdXRvPWZvcm1hdCZmaXQ9Y3JvcCZ3PTgwMCZxPTgwIj48aDM+UHJvamV0byBDb21lcmNpYWw8L2gzPjwvZGl2Pgo8L2Rpdj48L3NlY3Rpb24+CjxzZWN0aW9uIGlkPSJzZXJ2aWNvcyI+PGgyPlNlcnZpw6dvczwvaDI+PGRpdiBjbGFzcz0iZ3JpZCI+PGRpdiBjbGFzcz0iY2FyZCI+UmVzaWRlbmNpYWw8L2Rpdj48ZGl2IGNsYXNzPSJjYXJkIj5Db21lcmNpYWw8L2Rpdj48ZGl2IGNsYXNzPSJjYXJkIj5JbnRlcmlvcmVzPC9kaXY+PGRpdiBjbGFzcz0iY2FyZCI+UmVmb3JtYXM8L2Rpdj48L2Rpdj48L3NlY3Rpb24+CjxzZWN0aW9uIGlkPSJjb250YXRvIj48aDI+Q29udGF0bzwvaDI+PGZvcm0gb25zdWJtaXQ9ImVudmlhcihldmVudCkiPjxpbnB1dCBwbGFjZWhvbGRlcj0iTm9tZSIgcmVxdWlyZWQ+PGlucHV0IHR5cGU9ImVtYWlsIiBwbGFjZWhvbGRlcj0iRS1tYWlsIiByZXF1aXJlZD48dGV4dGFyZWEgcGxhY2Vob2xkZXI9Ik1lbnNhZ2VtIj48L3RleHRhcmVhPjxidXR0b24+RW52aWFyPC9idXR0b24+PC9mb3JtPjwvc2VjdGlvbj4KPGZvb3Rlcj7CqSAyMDI2IEVzdMO6ZGlvIE51bmVzIEFycXVpdGV0dXJhPC9mb290ZXI+CjxzY3JpcHQ+ZnVuY3Rpb24gZW52aWFyKGUpe2UucHJldmVudERlZmF1bHQoKTtjb25zdCB0PSdPbMOhISBHb3N0YXJpYSBkZSB1bSBvcsOnYW1lbnRvIHBhcmEgdW0gcHJvamV0by4nO3dpbmRvdy5vcGVuKCdodHRwczovL3dhLm1lLzU1MjE5Nzg3MzgxNjE/dGV4dD0nK2VuY29kZVVSSUNvbXBvbmVudCh0KSwnX2JsYW5rJyl9PC9zY3JpcHQ+CjwvYm9keT48L2h0bWw+" },
+    bela: { titulo: "Bela Pele Cosméticos", b64: "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InB0LUJSIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiPgo8dGl0bGU+QmVsYSBQZWxlIENvc23DqXRpY29zPC90aXRsZT4KCjxzdHlsZT4KKnsKbWFyZ2luOjA7CnBhZGRpbmc6MDsKYm94LXNpemluZzpib3JkZXItYm94Owpmb250LWZhbWlseTpBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZjsKc2Nyb2xsLWJlaGF2aW9yOnNtb290aDsKfQoKYm9keXsKYmFja2dyb3VuZDojZmZmOGZiOwpjb2xvcjojMzMzOwp9CgpoZWFkZXJ7CnBvc2l0aW9uOmZpeGVkOwp0b3A6MDsKd2lkdGg6MTAwJTsKcGFkZGluZzoyMHB4IDglOwpkaXNwbGF5OmZsZXg7Cmp1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuOwphbGlnbi1pdGVtczpjZW50ZXI7CmJhY2tncm91bmQ6cmdiYSgyNTUsMjU1LDI1NSwuOTUpOwpib3gtc2hhZG93OjAgMnB4IDE1cHggcmdiYSgwLDAsMCwuMSk7CnotaW5kZXg6MTAwMDsKfQoKLmxvZ297CmZvbnQtc2l6ZToyOHB4Owpmb250LXdlaWdodDpib2xkOwpjb2xvcjojZmY0ZjhiOwp9CgpuYXYgYXsKdGV4dC1kZWNvcmF0aW9uOm5vbmU7Cm1hcmdpbi1sZWZ0OjIwcHg7CmNvbG9yOiM0NDQ7CmZvbnQtd2VpZ2h0OmJvbGQ7Cn0KCi5oZXJvewpoZWlnaHQ6MTAwdmg7CmJhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KHJnYmEoMCwwLDAsLjQpLHJnYmEoMCwwLDAsLjQpKSwKdXJsKCJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTUyMjMzNTc4OTIwMy1hYWJkMWZjNTRiYzkiKTsKYmFja2dyb3VuZC1zaXplOmNvdmVyOwpiYWNrZ3JvdW5kLXBvc2l0aW9uOmNlbnRlcjsKZGlzcGxheTpmbGV4OwpmbGV4LWRpcmVjdGlvbjpjb2x1bW47Cmp1c3RpZnktY29udGVudDpjZW50ZXI7CmFsaWduLWl0ZW1zOmNlbnRlcjsKdGV4dC1hbGlnbjpjZW50ZXI7CmNvbG9yOndoaXRlOwpwYWRkaW5nOjIwcHg7Cn0KCi5oZXJvIGgxewpmb250LXNpemU6NTVweDsKbWFyZ2luLWJvdHRvbToyMHB4Owp9CgouaGVybyBwewptYXgtd2lkdGg6NjUwcHg7CmZvbnQtc2l6ZToyMHB4OwptYXJnaW4tYm90dG9tOjMwcHg7Cn0KCi5idG57CmJhY2tncm91bmQ6I2ZmNGY4YjsKcGFkZGluZzoxNXB4IDM1cHg7CmJvcmRlci1yYWRpdXM6MzBweDsKdGV4dC1kZWNvcmF0aW9uOm5vbmU7CmNvbG9yOndoaXRlOwpmb250LXdlaWdodDpib2xkOwp0cmFuc2l0aW9uOi4zczsKfQoKLmJ0bjpob3ZlcnsKYmFja2dyb3VuZDojZTUzODc0Owp9CgpzZWN0aW9uewpwYWRkaW5nOjgwcHggOCU7Cn0KCnNlY3Rpb24gaDJ7CnRleHQtYWxpZ246Y2VudGVyOwptYXJnaW4tYm90dG9tOjQwcHg7CmZvbnQtc2l6ZTozNXB4Owp9CgoucHJvZHV0b3N7CmRpc3BsYXk6Z3JpZDsKZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdChhdXRvLWZpdCxtaW5tYXgoMjYwcHgsMWZyKSk7CmdhcDoyNXB4Owp9CgouY2FyZHsKYmFja2dyb3VuZDp3aGl0ZTsKYm9yZGVyLXJhZGl1czoxNXB4OwpvdmVyZmxvdzpoaWRkZW47CmJveC1zaGFkb3c6MCAxMHB4IDI1cHggcmdiYSgwLDAsMCwuMSk7CnRyYW5zaXRpb246LjNzOwp9CgouY2FyZDpob3ZlcnsKdHJhbnNmb3JtOnRyYW5zbGF0ZVkoLTEwcHgpOwp9CgouY2FyZCBpbWd7CndpZHRoOjEwMCU7CmhlaWdodDoyNTBweDsKb2JqZWN0LWZpdDpjb3ZlcjsKfQoKLmNhcmQgaDN7CnBhZGRpbmc6MTVweDsKfQoKLmNhcmQgcHsKcGFkZGluZzowIDE1cHg7CmNvbG9yOiM2NjY7Cn0KCi5wcmVjb3sKcGFkZGluZzoxNXB4Owpmb250LXNpemU6MjRweDsKZm9udC13ZWlnaHQ6Ym9sZDsKY29sb3I6I2ZmNGY4YjsKfQoKLmNhcmQgYnV0dG9uewptYXJnaW46MTVweDsKd2lkdGg6Y2FsYygxMDAlIC0gMzBweCk7CnBhZGRpbmc6MTRweDsKYm9yZGVyOm5vbmU7CmJhY2tncm91bmQ6I2ZmNGY4YjsKY29sb3I6d2hpdGU7CmJvcmRlci1yYWRpdXM6OHB4OwpjdXJzb3I6cG9pbnRlcjsKZm9udC1zaXplOjE2cHg7Cn0KCi5jYXJkIGJ1dHRvbjpob3ZlcnsKYmFja2dyb3VuZDojZTUzODc0Owp9CgouYmVuZWZpY2lvc3sKZGlzcGxheTpncmlkOwpncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KGF1dG8tZml0LG1pbm1heCgyMjBweCwxZnIpKTsKZ2FwOjIwcHg7CnRleHQtYWxpZ246Y2VudGVyOwp9CgouaXRlbXsKYmFja2dyb3VuZDp3aGl0ZTsKcGFkZGluZzozMHB4Owpib3JkZXItcmFkaXVzOjEycHg7CmJveC1zaGFkb3c6MCA1cHggMTVweCByZ2JhKDAsMCwwLC4wOCk7Cn0KCi5kZXBvaW1lbnRvc3sKZGlzcGxheTpncmlkOwpncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KGF1dG8tZml0LG1pbm1heCgzMDBweCwxZnIpKTsKZ2FwOjIwcHg7Cn0KCi5kZXBvewpiYWNrZ3JvdW5kOndoaXRlOwpwYWRkaW5nOjI1cHg7CmJvcmRlci1yYWRpdXM6MTJweDsKYm94LXNoYWRvdzowIDVweCAxNXB4IHJnYmEoMCwwLDAsLjEpOwp9Cgpmb290ZXJ7CmJhY2tncm91bmQ6IzIyMjsKY29sb3I6d2hpdGU7CnRleHQtYWxpZ246Y2VudGVyOwpwYWRkaW5nOjMwcHg7Cn0KCkBtZWRpYShtYXgtd2lkdGg6NzY4cHgpewoKaGVhZGVyewpmbGV4LWRpcmVjdGlvbjpjb2x1bW47Cn0KCm5hdnsKbWFyZ2luLXRvcDoxNXB4Owp9CgouaGVybyBoMXsKZm9udC1zaXplOjQwcHg7Cn0KCn0KPC9zdHlsZT4KCjwvaGVhZD4KCjxib2R5PgoKPGhlYWRlcj4KCjxkaXYgY2xhc3M9ImxvZ28iPvCfjLggQmVsYSBQZWxlPC9kaXY+Cgo8bmF2Pgo8YSBocmVmPSIjcHJvZHV0b3MiPlByb2R1dG9zPC9hPgo8YSBocmVmPSIjYmVuZWZpY2lvcyI+QmVuZWbDrWNpb3M8L2E+CjxhIGhyZWY9IiNjbGllbnRlcyI+Q2xpZW50ZXM8L2E+CjxhIGhyZWY9IiNjb250YXRvIj5Db250YXRvPC9hPgo8L25hdj4KCjwvaGVhZGVyPgoKPHNlY3Rpb24gY2xhc3M9Imhlcm8iPgoKPGgxPlJlYWxjZSBzdWEgYmVsZXphIG5hdHVyYWwuPC9oMT4KCjxwPgpDb3Ntw6l0aWNvcyBwcmVtaXVtIGRlc2Vudm9sdmlkb3MgcGFyYSBjdWlkYXIgZGEgc3VhIHBlbGUgY29tIHF1YWxpZGFkZSwgc2VndXJhbsOnYSBlIHJlc3VsdGFkb3MgcmVhaXMuCjwvcD4KCjxhIGhyZWY9IiNwcm9kdXRvcyIgY2xhc3M9ImJ0biI+VmVyIENhdMOhbG9nbzwvYT4KCjwvc2VjdGlvbj4KCjxzZWN0aW9uIGlkPSJwcm9kdXRvcyI+Cgo8aDI+UHJvZHV0b3MgZW0gRGVzdGFxdWU8L2gyPgoKPGRpdiBjbGFzcz0icHJvZHV0b3MiPgoKPGRpdiBjbGFzcz0iY2FyZCI+CjxpbWcgc3JjPSJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTU5NjQ2MjUwMjI3OC0yN2JmZGM0MDMzNDgiPgo8aDM+U8OpcnVtIEZhY2lhbDwvaDM+CjxwPkhpZHJhdGHDp8OjbyBwcm9mdW5kYSBlIGVmZWl0byByZXZpdGFsaXphbnRlLjwvcD4KPGRpdiBjbGFzcz0icHJlY28iPlIkIDg5LDkwPC9kaXY+CjxidXR0b24gb25jbGljaz0iY29tcHJhcignU8OpcnVtIEZhY2lhbCcpIj5Db21wcmFyIEFnb3JhPC9idXR0b24+CjwvZGl2PgoKPGRpdiBjbGFzcz0iY2FyZCI+CjxpbWcgc3JjPSJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTU1NjIyODU3OC04Yzg5ZTZhZGY4ODMiPgo8aDM+S2l0IFNraW5jYXJlPC9oMz4KPHA+Um90aW5hIGNvbXBsZXRhIHBhcmEgdG9kb3Mgb3MgdGlwb3MgZGUgcGVsZS48L3A+CjxkaXYgY2xhc3M9InByZWNvIj5SJCAxNDksOTA8L2Rpdj4KPGJ1dHRvbiBvbmNsaWNrPSJjb21wcmFyKCdLaXQgU2tpbmNhcmUnKSI+Q29tcHJhciBBZ29yYTwvYnV0dG9uPgo8L2Rpdj4KCjxkaXYgY2xhc3M9ImNhcmQiPgo8aW1nIHNyYz0iaHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE2MjU3NzI0NTI4NTktMWMwM2Q1YmYxMTM3Ij4KPGgzPkhpZHJhdGFudGU8L2gzPgo8cD5QZWxlIG1hY2lhIGR1cmFudGUgdG9kbyBvIGRpYS48L3A+CjxkaXYgY2xhc3M9InByZWNvIj5SJCA1OSw5MDwvZGl2Pgo8YnV0dG9uIG9uY2xpY2s9ImNvbXByYXIoJ0hpZHJhdGFudGUnKSI+Q29tcHJhciBBZ29yYTwvYnV0dG9uPgo8L2Rpdj4KCjwvZGl2PgoKPC9zZWN0aW9uPgoKPHNlY3Rpb24gaWQ9ImJlbmVmaWNpb3MiPgoKPGgyPlBvciBxdWUgZXNjb2xoZXIgYSBCZWxhIFBlbGU/PC9oMj4KCjxkaXYgY2xhc3M9ImJlbmVmaWNpb3MiPgoKPGRpdiBjbGFzcz0iaXRlbSI+CvCfmpoKPGgzPkVudHJlZ2EgUsOhcGlkYTwvaDM+CjwvZGl2PgoKPGRpdiBjbGFzcz0iaXRlbSI+CvCfkrMKPGgzPlBhZ2FtZW50byBTZWd1cm88L2gzPgo8L2Rpdj4KCjxkaXYgY2xhc3M9Iml0ZW0iPgrwn4y/CjxoMz5JbmdyZWRpZW50ZXMgTmF0dXJhaXM8L2gzPgo8L2Rpdj4KCjxkaXYgY2xhc3M9Iml0ZW0iPgrirZAKPGgzPk1pbGhhcmVzIGRlIENsaWVudGVzPC9oMz4KPC9kaXY+Cgo8L2Rpdj4KCjwvc2VjdGlvbj4KCjxzZWN0aW9uIGlkPSJjbGllbnRlcyI+Cgo8aDI+TyBxdWUgbm9zc29zIGNsaWVudGVzIGRpemVtPC9oMj4KCjxkaXYgY2xhc3M9ImRlcG9pbWVudG9zIj4KCjxkaXYgY2xhc3M9ImRlcG8iPgrirZDirZDirZDirZDirZAKPHA+Ik1pbmhhIHBlbGUgbXVkb3UgY29tcGxldGFtZW50ZS4gUHJvZHV0b3MgaW5jcsOtdmVpcyEiPC9wPgo8Yj5NYXJpYW5hIFMuPC9iPgo8L2Rpdj4KCjxkaXYgY2xhc3M9ImRlcG8iPgrirZDirZDirZDirZDirZAKPHA+IkVudHJlZ2EgcsOhcGlkYSBlIHF1YWxpZGFkZSBleGNlbGVudGUuIjwvcD4KPGI+QW1hbmRhIFIuPC9iPgo8L2Rpdj4KCjxkaXYgY2xhc3M9ImRlcG8iPgrirZDirZDirZDirZDirZAKPHA+IkNvbSBjZXJ0ZXphIHZvbHRhcmVpIGEgY29tcHJhci4iPC9wPgo8Yj5KdWxpYW5hIE0uPC9iPgo8L2Rpdj4KCjwvZGl2PgoKPC9zZWN0aW9uPgoKPHNlY3Rpb24gaWQ9ImNvbnRhdG8iPgoKPGgyIHN0eWxlPSJ0ZXh0LWFsaWduOmNlbnRlcjsiPkZhbGUgQ29ub3NjbzwvaDI+Cgo8ZGl2IHN0eWxlPSJ0ZXh0LWFsaWduOmNlbnRlcjsiPgoKPGEgY2xhc3M9ImJ0biIKaHJlZj0iaHR0cHM6Ly93YS5tZS81NTIxOTc4NzM4MTYxIgp0YXJnZXQ9Il9ibGFuayI+CvCfkqwgQ29tcHJhciBwZWxvIFdoYXRzQXBwCjwvYT4KCjwvZGl2PgoKPC9zZWN0aW9uPgoKPGZvb3Rlcj4KCjxoMz5CZWxhIFBlbGUgQ29zbcOpdGljb3M8L2gzPgoKPHA+QmVsZXphLCBhdXRvZXN0aW1hIGUgY3VpZGFkbyBlbSBjYWRhIGRldGFsaGUuPC9wPgoKPHA+wqkgMjAyNiBUb2RvcyBvcyBkaXJlaXRvcyByZXNlcnZhZG9zLjwvcD4KCjwvZm9vdGVyPgoKPHNjcmlwdD4KCmZ1bmN0aW9uIGNvbXByYXIocHJvZHV0byl7Cgpjb25zdCBudW1lcm89IjU1MjE5Nzg3MzgxNjEiOwoKY29uc3QgbWVuc2FnZW09YE9sw6EhIEdvc3RhcmlhIGRlIGNvbXByYXIgbyBwcm9kdXRvOiAke3Byb2R1dG99YDsKCndpbmRvdy5vcGVuKApgaHR0cHM6Ly93YS5tZS8ke251bWVyb30/dGV4dD0ke2VuY29kZVVSSUNvbXBvbmVudChtZW5zYWdlbSl9YCwKIl9ibGFuayIKKTsKCn0KCjwvc2NyaXB0PgoKPC9ib2R5Pgo8L2h0bWw+" }
+  };
+
+  function b64ToUtf8(b64){
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+
+  function irPara(id){
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function abrirProjeto(chave){
+    const p = PROJETOS[chave];
+    if(!p) return;
+    document.getElementById('projeto-modal-title').textContent = p.titulo;
+    document.getElementById('projeto-modal-frame').srcdoc = b64ToUtf8(p.b64);
+    document.getElementById('projeto-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharProjeto(){
+    document.getElementById('projeto-modal').classList.remove('open');
+    document.getElementById('projeto-modal-frame').srcdoc = '';
+    document.body.style.overflow = '';
+  }
+
+  const form = document.getElementById('contact-form');
+  if(form){ form.addEventListener('submit', (e) => e.preventDefault()); }
+</script>
+
+
+<div id="projeto-modal" class="projeto-modal">
+  <div class="projeto-modal-bar">
+    <span id="projeto-modal-title">Projeto</span>
+    <button onclick="fecharProjeto()" class="projeto-modal-close" aria-label="Fechar">✕</button>
+  </div>
+  <iframe id="projeto-modal-frame" title="Visualização do projeto"></iframe>
+</div>
+</body>
+</html>
